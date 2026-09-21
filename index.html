@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Level Audio | Cotiza tu evento</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    :root {
+      --azul: #3ec7ff;
+      --fondo: #03080d;
+      --gris: #b9c8d4;
+      --card: rgba(12, 23, 34, .96);
+    }
+
+    body {
+      margin: 0;
+      color: white;
+      font-family: Arial, sans-serif;
+      background: var(--fondo);
+    }
+
+    .inicio {
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 30px 20px;
+      text-align: center;
+      background:
+        linear-gradient(rgba(2, 7, 12, .76), rgba(2, 7, 12, .94)),
+        url("IMG-20260921-WA0002.jpg") center / cover;
+    }
+
+    .inicio-contenido {
+      width: 100%;
+      max-width: 700px;
+    }
+
+    .logo-inicio {
+      width: 330px;
+      max-width: 90%;
+      margin-bottom: 25px;
+      border-radius: 10px;
+      box-shadow: 0 0 35px rgba(62, 199, 255, .2);
+    }
+
+    h1 {
+      margin: 5px 0 12px;
+      font-size: clamp(32px, 7vw, 62px);
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+
+    .frase {
+      margin-bottom: 30px;
+      color: var(--gris);
+      font-size: clamp(17px, 3vw, 22px);
+    }
+
+    button {
+      width: 100%;
+      padding: 16px 25px;
+      border: none;
+      border-radius: 10px;
+      color: #001018;
+      background: linear-gradient(90deg, #159bd8, var(--azul));
+      font-size: 17px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: .2s;
+    }
+
+    button:hover {
+      transform: scale(1.03);
+      filter: brightness(1.12);
+    }
+
+    .btn-principal {
+      width: auto;
+      min-width: 230px;
+    }
+
+    #cotizacion {
+      display: none;
+      min-height: 100vh;
+      padding: 40px 15px;
+      background:
+        linear-gradient(rgba(2, 8, 13, .94), rgba(2, 8, 13, .98)),
+        url("IMG-20260921-WA0002.jpg") center / cover fixed;
+    }
+
+    .contenedor {
+      width: 94%;
+      max-width: 950px;
+      margin: auto;
+    }
+
+    .volver {
+      display: inline-block;
+      margin-bottom: 25px;
+      color: var(--azul);
+      cursor: pointer;
+    }
+
+    .encabezado {
+      margin-bottom: 25px;
+      text-align: center;
+    }
+
+    .encabezado h2 {
+      margin-bottom: 8px;
+      font-size: clamp(28px, 5vw, 42px);
+    }
+
+    .encabezado p {
+      color: var(--gris);
+    }
+
+    .paquetes {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+      margin-bottom: 30px;
+    }
+
+    .paquete {
+      position: relative;
+      padding: 25px 18px;
+      border: 1px solid #315067;
+      border-radius: 16px;
+      background: var(--card);
+      text-align: center;
+      cursor: pointer;
+      transition: .25s;
+    }
+
+    .paquete:hover,
+    .paquete.seleccionado {
+      border-color: var(--azul);
+      box-shadow: 0 0 22px rgba(62, 199, 255, .22);
+      transform: translateY(-4px);
+    }
+
+    .paquete.seleccionado::after {
+      content: "✓ SELECCIONADO";
+      position: absolute;
+      top: 9px;
+      right: 10px;
+      color: var(--azul);
+      font-size: 10px;
+      font-weight: bold;
+    }
+
+    .paquete h3 {
+      margin: 0 0 12px;
+      font-size: 23px;
+    }
+
+    .precio {
+      margin: 10px 0 18px;
+      color: var(--azul);
+      font-size: 29px;
+      font-weight: bold;
+    }
+
+    .paquete ul {
+      padding: 0;
+      margin: 0;
+      color: var(--gris);
+      list-style: none;
+      font-size: 14px;
+      line-height: 1.9;
+    }
+
+    .card-formulario {
+      padding: clamp(20px, 5vw, 38px);
+      border: 1px solid #263b4d;
+      border-radius: 18px;
+      background: var(--card);
+      box-shadow: 0 14px 35px rgba(0, 0, 0, .3);
+    }
+
+    .paquete-elegido {
+      margin-bottom: 23px;
+      padding: 14px;
+      border: 1px solid rgba(62, 199, 255, .35);
+      border-radius: 9px;
+      color: #dff6ff;
+      background: rgba(62, 199, 255, .11);
+      text-align: center;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 18px;
+    }
+
+    .campo-completo {
+      grid-column: 1 / -1;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 7px;
+      color: #dce8f2;
+      font-weight: bold;
+    }
+
+    input,
+    textarea,
+    select {
+      width: 100%;
+      padding: 14px;
+      border: 1px solid #41566b;
+      border-radius: 9px;
+      outline: none;
+      color: white;
+      background: #101c28;
+      font-size: 15px;
+    }
+
+    input:focus,
+    textarea:focus,
+    select:focus {
+      border-color: var(--azul);
+      box-shadow: 0 0 0 2px rgba(62, 199, 255, .12);
+    }
+
+    textarea {
+      min-height: 105px;
+      resize: vertical;
+    }
+
+    .aviso {
+      color: #8da2b2;
+      font-size: 13px;
+      line-height: 1.5;
+      text-align: center;
+    }
+
+    footer {
+      padding: 25px;
+      color: #8193a3;
+      text-align: center;
+    }
+
+    @media (max-width: 720px) {
+      .paquetes,
+      .grid {
+        grid-template-columns: 1fr;
+      }
+
+      .campo-completo {
+        grid-column: auto;
+      }
+
+      .paquete {
+        padding: 20px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <section class="inicio" id="inicio">
+    <div class="inicio-contenido">
+      <img
+        class="logo-inicio"
+        src="IMG-20260921-WA0002.jpg"
+        alt="Logo de Level Audio"
+      >
+
+      <h1>
+        Llevamos tu evento<br>
+        al siguiente nivel
+      </h1>
+
+      <p class="frase">
+        Sonido, iluminación y experiencias que hacen vibrar cada momento.
+      </p>
+
+      <button
+        type="button"
+        class="btn-principal"
+        onclick="mostrarCotizacion()"
+      >
+        Cotizar mi evento 🚀
+      </button>
+    </div>
+  </section>
+
+  <section id="cotizacion">
+    <div class="contenedor">
+      <div class="volver" onclick="volverInicio()">
+        ← Volver al inicio
+      </div>
+
+      <div class="encabezado">
+        <h2>Elige tu paquete</h2>
+        <p>Selecciona la opción que mejor se adapte a tu evento.</p>
+      </div>
+
+      <div class="paquetes">
+        <div
+          class="paquete"
+          onclick="seleccionarPaquete('Básico', 5000, this)"
+        >
+          <h3>Básico</h3>
+          <div class="precio">$5,000</div>
+          <ul>
+            <li>✓ Sonido básico</li>
+            <li>✓ Iluminación básica</li>
+            <li>✓ Operador</li>
+            <li>✓ Montaje incluido</li>
+          </ul>
+        </div>
+
+        <div
+          class="paquete"
+          onclick="seleccionarPaquete('Medio', 6000, this)"
+        >
+          <h3>Medio</h3>
+          <div class="precio">$6,000</div>
+          <ul>
+            <li>✓ Sonido mejorado</li>
+            <li>✓ Más iluminación</li>
+            <li>✓ Operador</li>
+            <li>✓ Montaje incluido</li>
+          </ul>
+        </div>
+
+        <div
+          class="paquete"
+          onclick="seleccionarPaquete('Premium', 7000, this)"
+        >
+          <h3>Premium</h3>
+          <div class="precio">$7,000</div>
+          <ul>
+            <li>✓ Sonido premium</li>
+            <li>✓ Iluminación avanzada</li>
+            <li>✓ Operador</li>
+            <li>✓ Montaje incluido</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="card-formulario">
+        <div class="paquete-elegido" id="paqueteElegido">
+          Primero selecciona un paquete para continuar.
+        </div>
+
+        <form id="formulario">
+          <div class="grid">
+            <div>
+              <label for="nombre">Nombre del organizador *</label>
+              <input
+                id="nombre"
+                type="text"
+                required
+                placeholder="Ej. Hugo Angeles"
+              >
+            </div>
+
+            <div>
+              <label for="telefono">Teléfono *</label>
+              <input
+                id="telefono"
+                type="tel"
+                required
+                placeholder="Ej. 33 1234 5678"
+              >
+            </div>
+
+            <div>
+              <label for="tipoEvento">Tipo de evento *</label>
+              <select id="tipoEvento" required>
+                <option value="">Selecciona una opción</option>
+                <option>Fiesta privada</option>
+                <option>Boda</option>
+                <option>XV años</option>
+                <option>Cumpleaños</option>
+                <option>Evento empresarial</option>
+                <option>Graduación</option>
+                <option>Concierto</option>
+                <option>Otro</option>
+              </select>
+            </div>
+
+            <div>
+              <label for="personas">Número de personas *</label>
+              <input
+                id="personas"
+                type="number"
+                min="1"
+                required
+                placeholder="Ej. 150"
+              >
+            </div>
+
+            <div class="campo-completo">
+              <label for="lugar">Lugar del evento *</label>
+              <input
+                id="lugar"
+                type="text"
+                required
+                placeholder="Salón, terraza, domicilio o municipio"
+              >
+            </div>
+
+            <div>
+              <label for="fecha">Fecha del evento *</label>
+              <input id="fecha" type="date" required>
+            </div>
+
+            <div>
+              <label for="hora">Hora del evento *</label>
+              <input id="hora" type="time" required>
+            </div>
+
+            <div class="campo-completo">
+              <label for="detalles">Detalles adicionales</label>
+              <textarea
+                id="detalles"
+                placeholder="Cuéntanos más sobre tu evento..."
+              ></textarea>
+            </div>
+          </div>
+
+          <button type="submit">
+            Enviar cotización por WhatsApp 📲
+          </button>
+
+          <p class="aviso">
+            Se abrirá WhatsApp con tu solicitud lista para enviar.
+          </p>
+        </form>
+      </div>
+    </div>
+
+    <footer>
+      © 2026 Level Audio — Guadalajara, Jalisco
+    </footer>
+  </section>
+
+  <script>
+    let paqueteSeleccionado = "";
+    let precioSeleccionado = 0;
+
+    function mostrarCotizacion() {
+      document.getElementById("inicio").style.display = "none";
+      document.getElementById("cotizacion").style.display = "block";
+      window.scrollTo(0, 0);
+    }
+
+    function volverInicio() {
+      document.getElementById("cotizacion").style.display = "none";
+      document.getElementById("inicio").style.display = "flex";
+      window.scrollTo(0, 0);
+    }
+
+    function seleccionarPaquete(nombre, precio, elemento) {
+      paqueteSeleccionado = nombre;
+      precioSeleccionado = precio;
+
+      document.querySelectorAll(".paquete").forEach(function(paquete) {
+        paquete.classList.remove("seleccionado");
+      });
+
+      elemento.classList.add("seleccionado");
+
+      document.getElementById("paqueteElegido").innerHTML =
+        "Paquete seleccionado: <strong>" +
+        nombre +
+        "</strong> — $" +
+        precio.toLocaleString("es-MX") +
+        " MXN";
+    }
+
+    document
+      .getElementById("formulario")
+      .addEventListener("submit", function(evento) {
+        evento.preventDefault();
+
+        if (!paqueteSeleccionado) {
+          alert("Selecciona un paquete antes de continuar.");
+          return;
+        }
+
+        const nombre = document.getElementById("nombre").value;
+        const telefono = document.getElementById("telefono").value;
+        const tipoEvento = document.getElementById("tipoEvento").value;
+        const personas = document.getElementById("personas").value;
+        const lugar = document.getElementById("lugar").value;
+        const fecha = document.getElementById("fecha").value;
+        const hora = document.getElementById("hora").value;
+        const detalles = document.getElementById("detalles").value;
+
+        const mensaje = `
+*NUEVA COTIZACIÓN - LEVEL AUDIO*
+
+*Paquete:* ${paqueteSeleccionado}
+*Precio:* $${precioSeleccionado.toLocaleString("es-MX")} MXN
+
+*Organizador:* ${nombre}
+*Teléfono:* ${telefono}
+*Tipo de evento:* ${tipoEvento}
+*Personas:* ${personas}
+*Lugar:* ${lugar}
+*Fecha:* ${fecha}
+*Hora:* ${hora}
+
+*Detalles adicionales:*
+${detalles || "Sin detalles adicionales"}
+        `.trim();
+
+        const numeroWhatsApp = "523337902738";
+
+        const enlaceWhatsApp =
+          "https://wa.me/" +
+          numeroWhatsApp +
+          "?text=" +
+          encodeURIComponent(mensaje);
+
+        window.open(enlaceWhatsApp, "_blank");
+      });
+  </script>
+
+</body>
+</html>
