@@ -29,11 +29,9 @@
       display: flex;
       justify-content: center;
       align-items: center;
-      padding: 30px 20px;
+      padding: 40px 20px;
       text-align: center;
-      background:
-        linear-gradient(rgba(2, 7, 12, .76), rgba(2, 7, 12, .94)),
-        url("IMG-20260921-WA0002.jpg") center / cover;
+      background: radial-gradient(circle at center, #0a1520 0%, #03080d 70%);
     }
 
     .inicio-contenido {
@@ -42,24 +40,11 @@
     }
 
     .logo-inicio {
-      width: 330px;
-      max-width: 90%;
-      margin-bottom: 25px;
-      border-radius: 10px;
-      box-shadow: 0 0 35px rgba(62, 199, 255, .2);
-    }
-
-    h1 {
-      margin: 5px 0 12px;
-      font-size: clamp(32px, 7vw, 62px);
-      letter-spacing: 2px;
-      text-transform: uppercase;
-    }
-
-    .frase {
-      margin-bottom: 30px;
-      color: var(--gris);
-      font-size: clamp(17px, 3vw, 22px);
+      width: 320px;
+      max-width: 85%;
+      margin-bottom: 40px;
+      border-radius: 12px;
+      filter: drop-shadow(0 0 25px rgba(62, 199, 255, 0.25));
     }
 
     button {
@@ -82,16 +67,16 @@
 
     .btn-principal {
       width: auto;
-      min-width: 230px;
+      min-width: 250px;
+      padding: 18px 35px;
+      font-size: 18px;
     }
 
     #cotizacion {
       display: none;
       min-height: 100vh;
       padding: 40px 15px;
-      background:
-        linear-gradient(rgba(2, 8, 13, .94), rgba(2, 8, 13, .98)),
-        url("IMG-20260921-WA0002.jpg") center / cover fixed;
+      background: radial-gradient(circle at top, #0a1520 0%, #03080d 60%);
     }
 
     .contenedor {
@@ -276,15 +261,6 @@
         src="IMG-20260921-WA0002.jpg"
         alt="Logo de Level Audio"
       >
-
-      <h1>
-        Llevamos tu evento<br>
-        al siguiente nivel
-      </h1>
-
-      <p class="frase">
-        Sonido, iluminación y experiencias que hacen vibrar cada momento.
-      </p>
 
       <button
         type="button"
